@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마음숲 | 펫로스 아트테라피 치유 센터</title>
+    <style>
+        /* 기본 스타일 리셋 및 폰트 설정 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        body {
+            /* 마음의 안정을 주는 소프트 베이지 배경 */
+            background-color: #F8F5F2; 
+            color: #4A4A4A;
+            line-height: 1.8;
+        }
+
+        /* 헤더 & 네비게이션 */
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #8C7B70;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #6E655F;
+            margin-left: 25px;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #A393EB; /* 연한 라벤더 포인트 컬러 */
+        }
+
+        /* 메인 히어로 섹션 */
+        .hero {
+            padding: 160px 20px 100px 20px;
+            text-align: center;
+            background: linear-gradient(to bottom, #E8DFF5, #F8F5F2); /* 라벤더에서 베이지로 그라데이션 */
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: #5A524E;
+            margin-bottom: 20px;
+            font-weight: 500;
+            word-break: keep-all;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #7A726E;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            word-break: keep-all;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: #8C7B70;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #73655C;
+        }
+
+        /* 공통 섹션 스타일 */
+        section {
+            padding: 100px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: #5A524E;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #9A928E;
+            margin-bottom: 60px;
+            font-size: 0.95rem;
+        }
+
+        /* 소개 비주얼 인용구 */
+        .quote-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.01);
+            margin-bottom: 40px;
+        }
+
+        .quote-box p {
+            font-size: 1.15rem;
+            color: #6E655F;
+            font-style: italic;
+        }
+
+        /* 아트테라피 프로그램 그리드 */
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .program-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            transition: transform 0.3s;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .program-img {
+            width: 100%;
+            height: 200px;
+            background-color: #E2DDD9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #8C7B70;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        /* 카드별 감성 테마 배경 (이미지 대용) */
+        .img-1 { background: linear-gradient(135deg, #FFF5F5, #FED7D7); }
+        .img-2 { background: linear-gradient(135deg, #F0F4F8, #D9E2EC); }
+        .img-3 { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); }
+
+        .program-info {
+            padding: 30px;
+        }
+
+        .program-info h3 {
+            font-size: 1.25rem;
+            color: #5A524E;
+            margin-bottom: 15px;
+        }
+
+        .program-info p {
+            font-size: 0.95rem;
+            color: #7A726E;
+            margin-bottom: 20px;
+        }
+
+        /* 온라인 갤러리 섹션 */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+            text-align: center;
+        }
+
+        .gallery-thumb {
+            width: 100%;
+            height: 180px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #8C7B70;
+        }
+        .g-1 { background-color: #FAEDE7; }
+        .g-2 { background-color: #EDF2F7; }
+        .g-3 { background-color: #EBF8FF; }
+        .g-4 { background-color: #F3E8FF; }
+
+        .gallery-item span {
+            font-size: 0.85rem;
+            color: #9A928E;
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* 문의 & 하단 정보 */
+        footer {
+            background-color: #5A524E;
+            color: #D3CFCB;
+            padding: 60px 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        .footer-logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #F8F5F2;
+            margin-bottom: 20px;
+        }
+
+        /* 반응형 디자인 */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-container { flex-direction: column; gap: 15px; }
+            .nav-links a { margin: 0 10px; }
+        }
+    </style>
+    <!-- 구글 나눔스퀘어 스타일 폰트 로드 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- 헤더 영역 -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">마음숲</a>
+            <nav class="nav-links">
+                <a href="#about">치유철학</a>
+                <a href="#programs">치유프로그램</a>
+                <a href="#gallery">기억갤러리</a>
+                <a href="#contact">상담문의</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 히어로 섹션 -->
+    <section class="hero">
+        <h1>슬픔을 억누르지 않고<br>예술로 온전히 안아주는 곳</h1>
+        <p>반려동물과의 이별(펫로스)로 찾아온 깊은 상실감과 죄책감. 말로 다 표현하지 못할 아픔을 따뜻한 미술 활동을 통해 흘려보내고, 아름다운 기억으로 덧칠하는 치유 공간입니다.</p>
+        <a href="#programs" class="btn-primary">치유 프로그램 보기</a>
+    </section>
+
+    <!-- 치유철학 섹션 -->
+    <section id="about">
+        <h2 class="section-title">치유 철학</h2>
+        <div class="section-subtitle">아트테라피가 당신의 애도를 돕는 방법</div>
+        
+        <div class="quote-box">
+            <p>"미술치료는 보이지 않는 마음의 언어입니다. 억지로 슬픔을 참아내는 대신, 손끝의 감각과 색채로 아이를 향한 그리움을 표현할 때 비로소 진정한 애도와 치유가 시작됩니다."</p>
+        </div>
+    </section>
+
+    <!-- 프로그램 섹션 -->
+    <section id="programs" style="background-color: rgba(255,255,255,0.4); max-width: 100%;">
+        <div style="max-width: 1100px; margin: 0 auto; padding: 20px 0;">
+            <h2 class="section-title">치유 프로그램</h2>
+            <div class="section-subtitle">슬픔의 깊이에 따라 마음을 만지는 세 가지 방법</div>
+            
+            <div class="program-grid">
+                <!-- 프로그램 1 -->
+                <div class="program-card">
+                    <div class="program-img img-1">🎨 Oil Pastel Drawing</div>
+                    <div class="program-info">
+                        <h3>'기억의 눈동자' 오일파스텔 클래스</h3>
+                        <p>꾸미지 않은 부드럽고 묵직한 질감의 오일파스텔을 사용하여, 나를 바라보던 아이의 가장 맑고 따뜻했던 눈동자를 캔버스에 담아냅니다. 시선 교감을 통해 미안함을 지우고 사랑을 채우는 시간입니다.</p>
+                    </div>
+                </div>
+
+                <!-- 프로그램 2 -->
+                <div class="program-card">
+                    <div class="program-img img-2">🧶 Wool Felt Therapy</div>
+                    <div class="program-info">
+                        <h3>촉각 위로, 양모펠트 인형 만들기</h3>
+                        <p>아이의 부드러운 털 촉감을 기억하시나요? 따뜻한 양모를 바늘로 콕콕 찌르며 온전히 집중하는 과정은 잡념을 비워줍니다. 우리 아이를 닮은 작은 미니어처 인형을 만들며 가슴 속 빈자리를 부드럽게 위로합니다.</p>
+                    </div>
+                </div>
+
+                <!-- 프로그램 3 -->
+                <div class="program-card">
+                    <div class="program-img img-3">🕯️ Stained Glass Candle</div>
+                    <div class="program-info">
+                        <h3>'무지개다리 너머' 스테인드글라스</h3>
+                        <p>빛에 따라 다채롭게 반짝이는 유리를 깎고 다듬어 유리 캔들 홀더나 썬캐쳐를 제작합니다. 어두운 방 안, 따뜻한 촛불이 유리를 통과해 퍼질 때 아이가 전하는 영원한 평온의 메시지를 시각적으로 느낄 수 있습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 갤러리 섹션 -->
+    <section id="gallery">
+        <h2 class="section-title">기억 갤러리</h2>
+        <div class="section-subtitle">보호자들이 예술로 남긴 우리 아이들의 영원한 기록</div>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="gallery-thumb g-1">🌸 [오일파스텔] 소라 보호자님</div>
+                <strong>하늘을 달리는 뭉치</strong>
+                <span>"그리며 참 많이 울었지만 행복했어요"</span>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-thumb g-2">🐶 [양모펠트] 민우 보호자님</div>
+                <strong>내 손안의 작은 초코</strong>
+                <span>"다시 만질 수 있어 기쁩니다"</span>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-thumb g-3">✨ [유리공예] 지현 보호자님</div>
+                <strong>별빛이 된 초롱이</strong>
+                <span>"방 안이 아이의 빛으로 가득해요"</span>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-thumb g-4">🎨 [자유수채화] 영희 보호자님</div>
+                <strong>함께 걷던 산책길</strong>
+                <span>"그곳에선 아프지 않기를"</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 / 문의 영역 -->
+    <footer id="contact">
+        <div class="footer-logo">마음숲 아트테라피</div>
+        <p>상담 및 클래스 예약 문의: 02-1234-5678 | 이메일: heal@maumforest.com</p>
+        <p>주소: 서울시 위로구 치유동 따뜻한 아틀리에 1층</p>
+        <p style="margin-top: 30px; font-size: 0.8rem; color: #9A928E;">&copy; 2026 마음숲. All rights reserved. 본 공간은 상실의 슬픔을 함께 안아가는 따뜻한 연대 공간입니다.</p>
+    </footer>
+
+</body>
+</html>
